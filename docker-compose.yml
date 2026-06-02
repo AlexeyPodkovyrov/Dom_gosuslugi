@@ -1,0 +1,31 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15-alpine
+    container_name: dom_gosuslugi_db
+    environment:
+      POSTGRES_USER: superset
+      POSTGRES_PASSWORD: superset
+      POSTGRES_DB: dom_gosuslugi
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  superset:
+    image: apache/superset:latest
+    container_name: dom_gosuslugi_superset
+    environment:
+      SUPERSET_SECRET_KEY: mysecretkey123
+      SQLALCHEMY_DATABASE_URI: postgresql://superset:superset@db:5432/superset_metadata
+      SUPERSET_LOAD_EXAMPLES: "no"
+    ports:
+      - "8088:8088"
+    depends_on:
+      - db
+    volumes:
+      - superset_home:/app/superset_home
+
+volumes:
+  postgres_data:
+  superset_home:

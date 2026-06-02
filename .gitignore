@@ -3,7 +3,9 @@ __pycache__/
 *.pyc
 .venv/
 venv/
-*.egg-info/
+
+# Logs
+*.log
 
 # Environment
 .env
