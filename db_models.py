@@ -50,7 +50,7 @@ class Building(Base):
     house_guid = Column(String(36), unique=True, nullable=False, index=True)
     ao_guid = Column(String(36), nullable=False)
     street_guid = Column(String(36), ForeignKey("streets.ao_guid"), nullable=False)
-    house_number = Column(String(50), nullable=True)  # ← Разрешаем NULL
+    house_number = Column(String(50), nullable=True)
     building_number = Column(String(50))
     struct_number = Column(String(50))
     postal_code = Column(String(10))
