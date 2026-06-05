@@ -138,7 +138,7 @@ def sync_streets(db, client, city, region_code):
 
 
 def sync_buildings(db, client, city, region_code):
-    logger.info(f"Синхронизация зданий (~ 3:30 минут)...")
+    logger.info(f"Синхронизация зданий (~ 5-10 минут)...")
     streets = db.query(Street).filter_by(city_guid=city.ao_guid).all()
     total_added = 0
 
